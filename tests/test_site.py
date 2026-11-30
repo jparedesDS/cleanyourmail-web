@@ -212,6 +212,25 @@ class SiteTest(unittest.TestCase):
                 with self.subTest(word=word):
                     self.assertIn(word, text)
 
+    def test_skill_links_and_prompts_use_the_skill_folder(self):
+        # 2.0 removed SKILL.md from the repository root; it lives in skills/cleanyourmail/.
+        root_skill = re.compile(r"github\.com/jparedesDS/cleanyourmail/(?:blob|tree|raw)/[^/\"]+/SKILL\.md")
+        prompt_start = {"es.html": "Limpia mi correo paso a paso con CleanYourMail."}
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                self.assertIsNone(root_skill.search(text))
+                self.assertGreaterEqual(
+                    text.count("github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/SKILL.md"), 3)
+                copies = [value for value in re.findall(r'data-copy="([^"]*)"', text)
+                          if "SKILL.md" in value]
+                self.assertGreaterEqual(len(copies), 2)
+                start = prompt_start.get(name, "Clean up my email inbox, step by step, with CleanYourMail.")
+                for value in copies:
+                    # The PROMPT.md (PROMPT.es.md) text: clone if needed, then the skill folder.
+                    self.assertTrue(value.startswith(start), value[:80])
+                    self.assertIn("`skills/cleanyourmail/SKILL.md`", value)
+
     def test_visible_prompt_matches_copy_value(self):
         for name, _label in LANGUAGES:
             text = (ROOT / name).read_text(encoding="utf-8")
