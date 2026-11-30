@@ -528,7 +528,7 @@ class SiteTest(unittest.TestCase):
                 payload = json.loads(block.group(1))
                 self.assertEqual(payload["downloadUrl"], APP_RELEASE_URL)
                 # The schema describes the skill/CLI, so its version and Python requirement stay.
-                self.assertEqual(payload["softwareVersion"], "2.0.0")
+                self.assertEqual(payload["softwareVersion"], "2.0.1")
                 self.assertEqual(payload["operatingSystem"], "Windows, macOS, Linux")
                 self.assertEqual(payload["softwareRequirements"], "Python 3.11+")
 
@@ -541,7 +541,7 @@ class SiteTest(unittest.TestCase):
                 self.assertIsNotNone(block)
                 payload = json.loads(block.group(1))
                 self.assertEqual(payload["downloadUrl"], APP_RELEASE_URL)
-                self.assertEqual(payload["softwareVersion"], "2.0.0")
+                self.assertEqual(payload["softwareVersion"], "2.0.1")
 
     def test_no_verified_publisher_claim(self):
         markers = (
