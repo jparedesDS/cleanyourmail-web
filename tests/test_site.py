@@ -231,6 +231,20 @@ class SiteTest(unittest.TestCase):
                     self.assertTrue(value.startswith(start), value[:80])
                     self.assertIn("`skills/cleanyourmail/SKILL.md`", value)
 
+    def test_technical_faq_matches_the_start_paths(self):
+        # The third FAQ answer gives the same three paths as the start cards: Claude Code first.
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            answers = re.findall(r"<details><summary>[^<]*</summary><p>(.*?)</p></details>", text, re.S)
+            with self.subTest(page=name):
+                answer = answers[2]
+                self.assertIn("Claude Code", answer)
+                self.assertLess(answer.index("Claude Code"), answer.index("CleanYourMail"))
+                self.assertIn("PROMPT.es.md" if name == "es.html" else "PROMPT.md", answer)
+                self.assertIn("CleanYourMail 2.0", answer)  # the app is updated separately
+                self.assertNotIn("shell", answer.lower())
+                self.assertNotIn("CLI", answer)
+
     def test_visible_prompt_matches_copy_value(self):
         for name, _label in LANGUAGES:
             text = (ROOT / name).read_text(encoding="utf-8")

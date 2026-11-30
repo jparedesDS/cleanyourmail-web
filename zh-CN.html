@@ -336,7 +336,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <div class="faq">
           <details><summary>它会删除邮件吗？</summary><p>不会。它没有永久删除命令，从不清空垃圾桶或垃圾邮件，也从不执行整个邮箱范围的永久清除。移动和归档都会记入日志；退订请求不可撤销。</p></details>
           <details><summary>它会读取什么？</summary><p>只读取邮件头：发件人、主题、日期、大小、标记和退订邮件头。它从不下载正文或附件。本地缓存只保存元数据，不保存邮件正文。</p></details>
-          <details><summary>需要懂技术吗？</summary><p>应用是更简单的方式。技能是主要产品，需要具备 shell 访问权限的编程智能体。CLI 适合更喜欢终端的开发者。三者使用相同的方案和撤销机制。</p></details>
+          <details><summary>需要懂技术吗？</summary><p>不需要。最简单的是 Claude Code：安装插件，然后只需说“清理我的收件箱”。技能会一次问一个问题来引导你，缺少 Python 3.11+ 时也会帮你安装。其他任何智能体也可以：粘贴 PROMPT.md，只改你的邮箱地址。更喜欢按钮而不是聊天？下载 CleanYourMail 应用。应用单独更新，所以可能还没有 CleanYourMail 2.0 的全部功能。</p></details>
           <details><summary>支持我的邮件服务商吗？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge 以及兼容的自定义 IMAP 服务器。Gmail 需要开启两步验证并使用应用专用密码；Outlook.com, Hotmail, Microsoft 365：Microsoft 登录（随 CleanYourMail 2.0 推出）；Proton 需要 Bridge。自定义 IMAP 移动需要 UIDPLUS 或 MOVE。服务商或租户策略可能会阻止访问，本工具不会绕过这些限制。</p></details>
           <details><summary>如果出了问题怎么办？</summary><p>停下来并检查错误。技能、CLI 和应用会在执行前重新检查方案，并记录每次运行。使用输出的 <code>undo</code> 命令还原该次运行的移动。如果找不到某封邮件，日志仍会保留，供手动恢复。退订请求无法撤销。</p></details>
           <details><summary>真的免费吗？</summary><p>是的。采用 MIT 许可证，没有付费版，无需 CleanYourMail 账号，也没有遥测。你需要自备电脑、安装 Python，并拥有邮件服务商的访问权限。</p></details>
