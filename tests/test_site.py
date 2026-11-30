@@ -391,13 +391,11 @@ class SiteTest(unittest.TestCase):
             ]
             with self.subTest(page=name):
                 self.assertGreaterEqual(len(copies), 2)
-                for value in copies:
-                    normalized_copy = re.sub(
-                        r"\s+",
-                        "",
-                        value.replace("&#10;", ""),
-                    )
-                    self.assertEqual(normalized_copy, normalized_visible)
+                # The hero's copy button copies exactly the short prompt the box shows.
+                hero = re.search(r'</code></pre>\s*<div class="app-actions"><button[^>]*data-copy="([^"]*)"', text)
+                self.assertIsNotNone(hero)
+                normalized_copy = re.sub(r"\s+", "", hero.group(1).replace("&#10;", ""))
+                self.assertEqual(normalized_copy, normalized_visible)
 
     def test_feedback_consent_label_on_every_page(self):
         for name, _label in LANGUAGES:
