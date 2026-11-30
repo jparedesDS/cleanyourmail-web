@@ -370,7 +370,7 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("Claude Code", answer)
                 self.assertLess(answer.index("Claude Code"), answer.index("CleanYourMail"))
                 self.assertIn("PROMPT.es.md" if name == "es.html" else "PROMPT.md", answer)
-                self.assertIn("CleanYourMail 2.0", answer)  # the app is updated separately
+                self.assertIn("CleanYourMail 2.0", answer)  # the app ships CleanYourMail 2.0
                 self.assertNotIn("shell", answer.lower())
                 self.assertNotIn("CLI", answer)
 
@@ -583,7 +583,7 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("<code>/plugin marketplace add jparedesDS/cleanyourmail</code>", grid.group(1))
                 self.assertIn("<code>/plugin install cleanyourmail@cleanyourmail</code>", grid.group(1))
                 self.assertIn("data-copy=", grid.group(1))  # the paste-a-prompt path
-                self.assertIn("CleanYourMail 2.0", grid.group(1))  # the app is updated separately
+                self.assertIn("CleanYourMail 2.0", grid.group(1))  # the app ships CleanYourMail 2.0
 
     def test_four_safety_cards(self):
         for name, _label in LANGUAGES:

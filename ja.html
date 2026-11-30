@@ -232,7 +232,7 @@ python tools/mail.py を使ってください。
             <span class="start-icon"><img src="assets/logo.svg" alt="" width="40" height="40"></span>
             <span class="start-label">アプリ · 初期 MVP</span>
             <h3>アプリをダウンロード</h3>
-            <p>プロンプトよりボタン操作を好む人向けの、ローカルで安全なアプリです。ヘッダーをスキャンし、計画を確認し、元に戻せる移動を適用して、1 つの画面で取り消せます。アプリは別に更新されるため、CleanYourMail 2.0 の機能がまだすべて入っていない場合があります。</p>
+            <p>プロンプトよりボタン操作を好む人向けの、ローカルで安全なアプリです。ヘッダーをスキャンし、計画を確認し、元に戻せる移動を適用して、1 つの画面で取り消せます。アプリには Outlook のサインインを含む CleanYourMail 2.0 が入っていて、更新があるとお知らせします。</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourmail-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Windows 版をダウンロード</a>
             <p class="start-note">Windows 10/11 · インストーラー · 初期 MVP</p>
           </article>
@@ -324,7 +324,7 @@ python tools/mail.py を使ってください。
         <div class="faq">
           <details><summary>メールを削除しますか？</summary><p>いいえ。完全削除のコマンドはなく、Trash（ゴミ箱）を使うことも、Junk を空にすることも、メールボックス全体の expunge を実行することもありません。移動とアーカイブは記録されますが、配信停止リクエストは元に戻せません。</p></details>
           <details><summary>何を読み取りますか？</summary><p>ヘッダーのみです。差出人、件名、日付、サイズ、フラグ、配信停止ヘッダーを読み取ります。本文や添付ファイルは決してダウンロードしません。ローカルキャッシュにはメタデータだけを保存し、メッセージ本文は保存しません。</p></details>
-          <details><summary>技術的な知識は必要ですか？</summary><p>いいえ。いちばん簡単なのは Claude Code です。プラグインをインストールしたら、あとは「受信箱を整理して」と言うだけです。スキルが 1 問ずつ案内し、Python 3.11+ がなければインストールを手伝います。お使いのコンピューター上のほかのコーディングエージェントでも使えます。PROMPT.md を貼り付けて、メールアドレスだけを書き換えてください。チャットよりボタンがいいなら、CleanYourMail アプリをダウンロードしてください。アプリは別に更新されるため、CleanYourMail 2.0 の機能がまだすべて入っていない場合があります。</p></details>
+          <details><summary>技術的な知識は必要ですか？</summary><p>いいえ。いちばん簡単なのは Claude Code です。プラグインをインストールしたら、あとは「受信箱を整理して」と言うだけです。スキルが 1 問ずつ案内し、Python 3.11+ がなければインストールを手伝います。お使いのコンピューター上のほかのコーディングエージェントでも使えます。PROMPT.md を貼り付けて、メールアドレスだけを書き換えてください。チャットよりボタンがいいなら、CleanYourMail アプリをダウンロードしてください。アプリには Outlook のサインインを含む CleanYourMail 2.0 が入っていて、更新があるとお知らせします。</p></details>
           <details><summary>自分のプロバイダーでも使えますか？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge、および互換性のあるカスタム IMAP サーバーで動作します。Gmail は 2 段階認証を有効にしたアプリパスワードが必要です。Outlook.com、Hotmail、Microsoft 365 は Microsoft サインインを使います（職場・学校アカウントは、組織が許可していれば動作する場合があります）。Proton は Bridge が必要です。カスタム IMAP の移動には UIDPLUS または MOVE が必要です。プロバイダーまたはテナントのポリシーがアクセスをブロックする場合があり、ツールがそれを回避することはありません。</p></details>
           <details><summary>問題が起きたらどうなりますか？</summary><p>停止してエラーを確認してください。スキル、CLI、アプリは適用前に計画を再確認し、実行ごとに記録します。表示された <code>undo</code> コマンドで、その実行の移動を復元してください。メッセージが見つからない場合でも、ジャーナルは手動復旧のために残ります。配信停止リクエストは取り消せません。</p></details>
           <details><summary>本当に無料ですか？</summary><p>はい。MIT ライセンスで、有料プラン、CleanYourMail アカウント、テレメトリーはありません。パソコン、Python のインストール、メールプロバイダーへのアクセスはご自身で用意してください。</p></details>
