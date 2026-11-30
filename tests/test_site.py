@@ -329,19 +329,13 @@ class SiteTest(unittest.TestCase):
             "index.html": {
                 "cta": "Download for Windows",
                 "note": "Windows 10/11 · installer · early MVP",
-                "outlook": (
-                    "Microsoft 365 sign-in requires tenant admin consent; "
-                    "personal Outlook.com requires a verified publisher (pending)"
-                ),
+                "outlook": "Outlook.com, Hotmail, Microsoft 365: Microsoft sign-in (arrives with CleanYourMail 2.0)",
                 "stale": ("installer coming", "runs locally from source"),
             },
             "es.html": {
                 "cta": "Descargar para Windows",
                 "note": "Windows 10/11 · instalador · MVP temprano",
-                "outlook": (
-                    "el inicio de sesión de Microsoft 365 requiere consentimiento del admin del tenant; "
-                    "Outlook.com personal requiere verified publisher (pendiente)"
-                ),
+                "outlook": "Outlook.com, Hotmail, Microsoft 365: inicio de sesión con Microsoft (llega con CleanYourMail 2.0)",
                 "stale": ("instalador próximamente", "se ejecuta desde el código"),
             },
         }
@@ -376,6 +370,60 @@ class SiteTest(unittest.TestCase):
                 payload = json.loads(block.group(1))
                 self.assertEqual(payload["downloadUrl"], APP_RELEASE_URL)
                 self.assertEqual(payload["softwareVersion"], "1.3.0")
+
+    def test_no_verified_publisher_claim(self):
+        markers = (
+            "verified publisher",
+            "editor verificado",
+            "已验证的发布者",
+            "已驗證的發行者",
+            "확인된 게시자",
+        )
+        for name in PAGES:
+            text = (ROOT / name).read_text(encoding="utf-8").lower()
+            with self.subTest(page=name):
+                for marker in markers:
+                    self.assertNotIn(marker, text)
+
+    def test_trash_is_not_a_requirement(self):
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            note = re.search(r'<p class="section-note">[^<]*UIDPLUS[^<]*</p>|<p class="section-note">[^<]*UIDPLUS.*?</p>', text, re.S)
+            with self.subTest(page=name):
+                self.assertIsNotNone(note)
+                self.assertNotIn("Trash", note.group(0).split("<a ")[0])
+
+    def test_triage_table_is_honest_about_outlook(self):
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                table = re.search(r'<table class="triage">(.*?)</table>', text, re.S)
+                self.assertIsNotNone(table)
+                rows = re.findall(r"<tr>(.*?)</tr>", table.group(1), re.S)
+                self.assertEqual(len(rows), 6)  # header + five provider rows
+                for row in rows[2:4]:
+                    self.assertIn("CleanYourMail 2.0", row)
+                    self.assertIn("Microsoft", row)
+
+    def test_three_start_paths_with_plugin_commands(self):
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                grid = re.search(r'<div class="start-grid">(.*?)</div>\s*<p class="section-note">', text, re.S)
+                self.assertIsNotNone(grid)
+                self.assertEqual(grid.group(1).count('<article class="start-card">'), 3)
+                self.assertIn("/plugin marketplace add jparedesDS/cleanyourmail", grid.group(1))
+                self.assertIn("/plugin install cleanyourmail@cleanyourmail", grid.group(1))
+                self.assertIn("data-copy=", grid.group(1))  # the one-prompt path
+
+    def test_three_safety_cards(self):
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                grid = re.search(r'<div class="safety-grid">(.*?)</div>\s*<p class="section-note"', text, re.S)
+                self.assertIsNotNone(grid)
+                self.assertEqual(grid.group(1).count('<article class="safety-card">'), 3)
+                self.assertIn("CleanYourMail/", grid.group(1))
 
     def test_cleanyourphone_nav_link(self):
         for name, _label in LANGUAGES:

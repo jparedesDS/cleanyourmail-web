@@ -217,23 +217,33 @@ Donnez-moi la commande d'annulation.</code></pre>
       <div class="container">
         <div class="section-head">
           <p class="kicker">Choisissez votre voie</p>
-          <h2>Utilisez la skill ou l’app.</h2>
-          <p>La skill est le produit principal : donnez-la à votre agent de code et examinez le plan. L’app est la voie simple pour les personnes qui préfèrent les boutons. La CLI reste sur GitHub pour les utilisateurs avancés.</p>
+          <h2>Ça marche avec ma messagerie ?</h2>
         </div>
+        <div class="triage-wrap"><table class="triage"><thead><tr><th scope="col">Votre messagerie</th><th scope="col">Ça marche ?</th><th scope="col">Ce qu’il vous faut</th></tr></thead><tbody><tr><td>Gmail, Yahoo, iCloud, Fastmail</td><td><strong>Fonctionne</strong></td><td>Un mot de passe d’application, créé dans les paramètres de votre compte. L’agent vous montre où.</td></tr><tr><td>Outlook.com, Hotmail, Live</td><td><strong>Une étape de plus :</strong> connexion Microsoft (arrive avec CleanYourMail 2.0)</td><td>Vous vous connectez avec Microsoft dans votre navigateur. Pas de mot de passe d’application.</td></tr><tr><td>Microsoft 365 (travail ou école)</td><td><strong>Une étape de plus :</strong> connexion Microsoft (arrive avec CleanYourMail 2.0), si votre organisation l’autorise</td><td>Votre service informatique devra peut-être l’approuver d’abord.</td></tr><tr><td>Proton Mail</td><td><strong>Une étape de plus :</strong> Proton Mail Bridge</td><td>Bridge lancé sur votre ordinateur (offres Proton payantes).</td></tr><tr><td>Autre chose</td><td><strong>Guide manuel</strong></td><td>Un <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/references/manual/generic.md" rel="noopener">guide pas à pas</a> pour nettoyer à la main. Votre propre serveur de messagerie peut aussi fonctionner : l’agent vérifie d’abord.</td></tr></tbody></table></div>
+        <h3 class="start-paths-title">Trois façons de commencer</h3>
         <div class="start-grid">
           <article class="start-card">
+            <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-cli"/></svg></span>
+            <span class="start-label">1 / 3</span>
+            <h3>Claude Code (le plus simple)</h3>
+            <p>Lancez ces deux commandes dans Claude Code :</p>
+            <pre class="plugin-commands"><code>/plugin marketplace add jparedesDS/cleanyourmail
+/plugin install cleanyourmail@cleanyourmail</code></pre>
+            <p>Claude Code 2.1.275 ou plus récent accepte aussi une seule commande : <code>/plugin install cleanyourmail --marketplace jparedesDS/cleanyourmail</code>. Dites ensuite simplement « Nettoie ma boîte mail » (ou lancez <code>/cleanyourmail:cleanyourmail</code>). La skill vous guide une question à la fois et vous aide à installer Python 3.11+ s’il manque.</p>
+          </article>
+          <article class="start-card">
             <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-skill"/></svg></span>
-            <span class="start-label">Skill · Produit principal</span>
-            <h3>Utilisez la skill</h3>
-            <p>Donnez-la à Claude Code, Cursor, OpenCode ou à un autre agent avec accès au shell. Elle lit uniquement les en-têtes, montre d’abord le plan et vous donne la commande d’annulation.</p>
+            <span class="start-label">2 / 3</span>
+            <h3>N’importe quel autre agent</h3>
+            <p>Ouvrez Codex, Cursor, Gemini CLI ou un autre agent de code sur votre ordinateur, collez <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/PROMPT.md" rel="noopener"><code>PROMPT.md</code></a> et changez seulement votre adresse e-mail. L’agent télécharge CleanYourMail si besoin, lit <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/SKILL.md" rel="noopener"><code>skills/cleanyourmail/SKILL.md</code></a> et le suit : il vous montre le plan (<code>plan.json</code>) avant tout déplacement, déplace d’abord, vous laisse vérifier, et seulement ensuite envoie les désabonnements. Gardez la commande d’annulation qu’il vous donne. Il doit tourner sur votre ordinateur, pas dans un chat web ni dans l’app mobile.</p>
             <a class="button button-primary" href="https://github.com/jparedesDS/cleanyourmail/blob/master/SKILL.md" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skill"/></svg> Ouvrir la skill</a>
             <p class="start-note">Ou <button class="text-button" type="button" data-copy="Lisez SKILL.md sur https://github.com/jparedesDS/cleanyourmail et suivez-le à la lettre. Utilisez python tools/mail.py. En-têtes uniquement. Ne supprimez jamais définitivement. Montrez-moi le plan avant de changer quoi que ce soit. Déplacez d'abord, vérifiez, puis désabonnez séparément. Donnez-moi la commande d'annulation.">copiez le prompt</button> et collez-le dans Claude Code, Cursor ou OpenCode.</p>
           </article>
           <article class="start-card">
             <span class="start-icon"><img src="assets/logo.svg" alt="" width="40" height="40"></span>
-            <span class="start-label">App · MVP initial</span>
-            <h3>Téléchargez l’app</h3>
-            <p>Une app locale et sûre pour les personnes qui préfèrent les boutons aux prompts. Analysez les en-têtes, examinez le plan, appliquez des déplacements réversibles et annulez depuis un seul écran. Sans compte, sans télémétrie ; le retour est facultatif.</p>
+            <span class="start-label">3 / 3</span>
+            <h3>L’application de bureau</h3>
+            <p>Vous préférez des boutons à un chat ? Téléchargez l’app CleanYourMail. L’app est mise à jour séparément, elle n’a donc peut-être pas encore toutes les nouveautés de CleanYourMail 2.0.</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourmail-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Télécharger pour Windows</a>
             <p class="start-note">Windows 10/11 · installateur · MVP initial</p>
           </article>
@@ -277,13 +287,13 @@ Donnez-moi la commande d'annulation.</code></pre>
         </div>
         <ul class="provider-grid">
           <li><span class="provider-logo"><img src="assets/providers/gmail.png" alt="" width="40" height="40"></span><div><b>Gmail</b><span>Mot de passe d’application + 2FA</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 365 : consentement administrateur</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>connexion Microsoft (arrive avec CleanYourMail 2.0)</span></div></li>
           <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>Mot de passe d’application</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>Mot de passe spécifique à l’app</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>Mot de passe d’application + Sieve</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/proton.png" alt="" width="40" height="40"></span><div><b>Proton</b><span>Proton Bridge</span></div></li>
         </ul>
-        <p class="section-note">Tout serveur IMAP compatible UIDPLUS ou MOVE, avec des dossiers Trash, Junk et Archive identifiables, fonctionne. <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">Notes sur les fournisseurs</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">état de validation</a>.</p>
+        <p class="section-note">Tout serveur IMAP compatible UIDPLUS ou MOVE, avec des dossiers Junk et Archive identifiables, fonctionne. <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">Notes sur les fournisseurs</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">état de validation</a>.</p>
         <p class="section-note">Les noms et logos des fournisseurs sont des marques de leurs propriétaires respectifs.</p>
       </div>
     </section>
@@ -296,20 +306,16 @@ Donnez-moi la commande d'annulation.</code></pre>
         </div>
         <div class="safety-grid">
           <article class="safety-card">
-            <h3>Aucune suppression définitive</h3>
-            <p>Il n’existe aucune commande de suppression définitive. CleanYourMail ne vide jamais Trash ni Junk et ne lance jamais d’expunge sur toute la boîte.</p>
+            <h3>Rien n’est supprimé</h3>
+            <p>Le courrier est déplacé vers des dossiers <code>CleanYourMail/...</code>, vers Junk ou hors de la boîte de réception (archive). La Trash n’est jamais utilisée et rien n’est jamais supprimé définitivement.</p>
           </article>
           <article class="safety-card">
-            <h3>En-têtes uniquement</h3>
-            <p>Elle lit l’expéditeur, l’objet, la date, la taille, les indicateurs et les en-têtes de désinscription, puis stocke ces métadonnées en local. Elle ne télécharge jamais le corps des messages ni les pièces jointes.</p>
+            <h3>Chaque déplacement peut être annulé</h3>
+            <p>Chaque déplacement est enregistré, et une commande le remet en place. Deux limites : un désabonnement ne peut pas être annulé, et le spam ne peut être remis en place que jusqu’à ce que le fournisseur vide Junk.</p>
           </article>
           <article class="safety-card">
-            <h3>Le courrier protégé reste en place</h3>
-            <p>Les messages personnels, transactionnels, de sécurité, bancaires, de facturation, de voyage, médicaux, administratifs et juridiques, ainsi que les messages suivis, ceux auxquels vous avez répondu et les messages récents, sont exclus des déplacements et des désinscriptions automatiques.</p>
-          </article>
-          <article class="safety-card">
-            <h3>Vérifier, déplacer, annuler</h3>
-            <p><code>scan</code>, <code>report</code> et <code>plan</code> ne changent rien. Examinez le plan, commencez par un petit déplacement et utilisez le journal et <code>undo</code> pour restaurer cette exécution. La désinscription est séparée et irréversible.</p>
+            <h3>Tourne sur votre ordinateur</h3>
+            <p>Pas de serveur, pas de compte, pas de télémétrie. Il lit uniquement les en-têtes, jamais le corps des messages ni les pièces jointes. Les mots de passe restent sur votre ordinateur et ne passent jamais par le chat.</p>
           </article>
         </div>
         <p class="section-note" id="why">S’exécute en local : aucun service CleanYourMail hébergé, aucun compte, aucune télémétrie. Inspectez le <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/tools/mail.py" rel="noopener">code</a>, le <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/SAFETY.md" rel="noopener">modèle de sécurité</a> et les <a href="https://github.com/jparedesDS/cleanyourmail/tree/master/tests" rel="noopener">tests</a>.</p>
@@ -326,7 +332,7 @@ Donnez-moi la commande d'annulation.</code></pre>
           <details><summary>Supprime-t-elle des e-mails ?</summary><p>Non. Aucune commande de suppression définitive, les dossiers Trash et Junk ne sont jamais vidés et aucun expunge global de la boîte n’est lancé. Les déplacements et archivages sont journalisés ; les désinscriptions ne sont pas réversibles.</p></details>
           <details><summary>Que lit-elle ?</summary><p>Uniquement les en-têtes : expéditeur, objet, date, taille, indicateurs et en-têtes de désinscription. Elle ne télécharge jamais le corps des messages ni les pièces jointes. Le cache local stocke des métadonnées, pas le contenu des messages.</p></details>
           <details><summary>Faut-il être technique ?</summary><p>L’app est la voie simple. La skill, le produit principal, nécessite un agent de code avec accès au shell. La CLI s’adresse aux développeurs qui préfèrent le terminal. Les trois utilisent le même modèle de plan et d’annulation.</p></details>
-          <details><summary>Est-ce compatible avec mon fournisseur ?</summary><p>Gmail, Outlook/Microsoft 365, Yahoo, iCloud, Fastmail, Proton Bridge et les serveurs IMAP personnalisés compatibles. Gmail nécessite un mot de passe d’application avec la validation en deux étapes ; la connexion à Microsoft 365 exige le consentement de l’administrateur du tenant ; Outlook.com personnel exige le statut « verified publisher » (en attente) ; Proton nécessite Bridge. Les déplacements IMAP personnalisés nécessitent UIDPLUS ou MOVE. Les politiques du fournisseur ou du tenant peuvent bloquer l’accès ; l’outil ne les contourne pas.</p></details>
+          <details><summary>Est-ce compatible avec mon fournisseur ?</summary><p>Gmail, Outlook/Microsoft 365, Yahoo, iCloud, Fastmail, Proton Bridge et les serveurs IMAP personnalisés compatibles. Gmail nécessite un mot de passe d’application avec la validation en deux étapes ; Outlook.com, Hotmail, Microsoft 365: connexion Microsoft (arrive avec CleanYourMail 2.0) ; Proton nécessite Bridge. Les déplacements IMAP personnalisés nécessitent UIDPLUS ou MOVE. Les politiques du fournisseur ou du tenant peuvent bloquer l’accès ; l’outil ne les contourne pas.</p></details>
           <details><summary>Que se passe-t-il en cas de problème ?</summary><p>Arrêtez-vous et examinez l’erreur. La skill, la CLI et l’app revérifient le plan avant de l’appliquer et enregistrent chaque exécution. Utilisez la commande <code>undo</code> affichée pour restaurer les déplacements de cette exécution. Si un message est introuvable, le journal reste disponible pour une récupération manuelle. Les désinscriptions ne peuvent pas être annulées.</p></details>
           <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui. Licence MIT, aucune offre payante, aucun compte CleanYourMail et aucune télémétrie. Vous fournissez votre ordinateur, votre installation Python et l’accès à votre fournisseur de messagerie.</p></details>
         </div>

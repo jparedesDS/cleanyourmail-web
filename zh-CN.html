@@ -217,23 +217,33 @@ https://github.com/jparedesDS/cleanyourmail
       <div class="container">
         <div class="section-head">
           <p class="kicker">选择你的方式</p>
-          <h2>使用技能，或使用应用。</h2>
-          <p>技能是主要产品：把它交给你的编程智能体，然后审阅方案。应用是更简单的方式，适合更喜欢点按操作的人。CLI 仍为高级用户保留在 GitHub 上。</p>
+          <h2>我的邮箱能用吗？</h2>
         </div>
+        <div class="triage-wrap"><table class="triage"><thead><tr><th scope="col">你的邮箱</th><th scope="col">能用吗？</th><th scope="col">你需要什么</th></tr></thead><tbody><tr><td>Gmail, Yahoo, iCloud, Fastmail</td><td><strong>可以用</strong></td><td>一个应用专用密码，在账户设置中创建。智能体会告诉你在哪里。</td></tr><tr><td>Outlook.com, Hotmail, Live</td><td><strong>多一步</strong>：Microsoft 登录（随 CleanYourMail 2.0 推出）</td><td>在浏览器中用 Microsoft 登录。不需要应用专用密码。</td></tr><tr><td>Microsoft 365（工作或学校）</td><td><strong>多一步</strong>：Microsoft 登录（随 CleanYourMail 2.0 推出），前提是你的组织允许</td><td>可能需要你的 IT 团队先批准。</td></tr><tr><td>Proton Mail</td><td><strong>多一步</strong>：Proton Mail Bridge</td><td>在你的电脑上运行 Bridge（Proton 付费套餐）。</td></tr><tr><td>其他邮箱</td><td><strong>手动指南</strong></td><td>一份手动清理的<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/references/manual/generic.md" rel="noopener">分步指南</a>。你自己的邮件服务器也可能可用：智能体会先检查。</td></tr></tbody></table></div>
+        <h3 class="start-paths-title">三种开始方式</h3>
         <div class="start-grid">
           <article class="start-card">
+            <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-cli"/></svg></span>
+            <span class="start-label">1 / 3</span>
+            <h3>Claude Code（最简单）</h3>
+            <p>在 Claude Code 中运行这两条命令：</p>
+            <pre class="plugin-commands"><code>/plugin marketplace add jparedesDS/cleanyourmail
+/plugin install cleanyourmail@cleanyourmail</code></pre>
+            <p>Claude Code 2.1.275 或更新版本也接受一条命令：<code>/plugin install cleanyourmail --marketplace jparedesDS/cleanyourmail</code>。然后只需说“清理我的收件箱”（或运行 <code>/cleanyourmail:cleanyourmail</code>）。技能会一次问一个问题来引导你，缺少 Python 3.11+ 时也会帮你安装。</p>
+          </article>
+          <article class="start-card">
             <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-skill"/></svg></span>
-            <span class="start-label">技能 · 主要产品</span>
-            <h3>使用技能</h3>
-            <p>把它交给 Claude Code、Cursor、OpenCode 或其他具备 shell 访问权限的智能体。它只读取邮件头，先展示方案，并给出撤销命令。</p>
+            <span class="start-label">2 / 3</span>
+            <h3>其他任何智能体</h3>
+            <p>在你的电脑上打开 Codex、Cursor、Gemini CLI 或其他编程智能体，粘贴<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/PROMPT.md" rel="noopener"><code>PROMPT.md</code></a>，只改你的邮箱地址。智能体会在需要时下载 CleanYourMail，读取<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/SKILL.md" rel="noopener"><code>skills/cleanyourmail/SKILL.md</code></a> 并照做：移动任何邮件之前先给你看计划（<code>plan.json</code>），先移动，让你检查，之后才退订。请保存它给你的撤销命令。它必须在你的电脑上运行，不能在网页聊天或手机应用里运行。</p>
             <a class="button button-primary" href="https://github.com/jparedesDS/cleanyourmail/blob/master/SKILL.md" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skill"/></svg> 打开技能</a>
             <p class="start-note">或者<button class="text-button" type="button" data-copy="从以下地址读取 SKILL.md https://github.com/jparedesDS/cleanyourmail 并严格照做。使用 python tools/mail.py。只读邮件头。绝不永久删除。在更改任何内容前，先给我看方案。先移动，确认无误后，再单独取消订阅。给我撤销命令。">复制提示词</button>，粘贴到 Claude Code、Cursor 或 OpenCode 中。</p>
           </article>
           <article class="start-card">
             <span class="start-icon"><img src="assets/logo.svg" alt="" width="40" height="40"></span>
-            <span class="start-label">应用 · 早期 MVP</span>
-            <h3>下载应用</h3>
-            <p>一款本地安全应用，适合更喜欢按钮而非提示词的人。在一个界面中扫描邮件头、审阅方案、执行可逆移动并撤销。无需账号，无遥测；反馈完全自愿。</p>
+            <span class="start-label">3 / 3</span>
+            <h3>桌面应用</h3>
+            <p>更喜欢按钮而不是聊天？下载 CleanYourMail 应用。应用单独更新，所以可能还没有 CleanYourMail 2.0 的全部功能。</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourmail-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> 下载 Windows 版</a>
             <p class="start-note">Windows 10/11 · 安装程序 · 早期 MVP</p>
           </article>
@@ -277,13 +287,13 @@ https://github.com/jparedesDS/cleanyourmail
         </div>
         <ul class="provider-grid">
           <li><span class="provider-logo"><img src="assets/providers/gmail.png" alt="" width="40" height="40"></span><div><b>Gmail</b><span>应用专用密码 + 两步验证</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 365：租户管理员同意</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 登录（随 CleanYourMail 2.0 推出）</span></div></li>
           <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>应用密码</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>应用专用密码</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>应用密码 + Sieve</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/proton.png" alt="" width="40" height="40"></span><div><b>Proton</b><span>Proton Bridge</span></div></li>
         </ul>
-        <p class="section-note">任何支持 UIDPLUS 或 MOVE，且能解析垃圾桶、垃圾邮件和归档文件夹的 IMAP 服务器均可使用。<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">服务商说明</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">验证状态</a>。</p>
+        <p class="section-note">任何支持 UIDPLUS 或 MOVE，且能解析垃圾邮件和归档文件夹的 IMAP 服务器均可使用。<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">服务商说明</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">验证状态</a>。</p>
         <p class="section-note">服务商名称和标志是其各自所有者的商标。</p>
       </div>
     </section>
@@ -296,20 +306,16 @@ https://github.com/jparedesDS/cleanyourmail
         </div>
         <div class="safety-grid">
           <article class="safety-card">
-            <h3>不会永久删除</h3>
-            <p>没有永久删除命令。CleanYourMail 从不清空垃圾桶或垃圾邮件，也从不执行整个邮箱范围的永久清除。</p>
+            <h3>不删除任何邮件</h3>
+            <p>邮件会被移动到 <code>CleanYourMail/...</code> 文件夹、Junk，或移出收件箱（归档）。从不使用 Trash，也从不永久删除任何内容。</p>
           </article>
           <article class="safety-card">
-            <h3>只读取邮件头</h3>
-            <p>它会读取发件人、主题、日期、大小、标记和退订邮件头，并将这些元数据保存在本地。它从不下载正文或附件。</p>
+            <h3>每次移动都可以撤销</h3>
+            <p>每次移动都有记录，一条命令就能放回原处。两个限制：退订无法撤销；垃圾邮件只能在服务商清空 Junk 之前放回。</p>
           </article>
           <article class="safety-card">
-            <h3>受保护邮件保持不动</h3>
-            <p>个人、交易、安全、银行、发票、旅行、医疗、政府、法律类邮件，以及已加星标、已回复和近期邮件，都不会被自动移动或退订。</p>
-          </article>
-          <article class="safety-card">
-            <h3>审阅、移动、撤销</h3>
-            <p><code>scan</code>、<code>report</code> 和 <code>plan</code> 不会更改任何内容。审阅方案，先从小批量移动开始，并使用日志和 <code>undo</code> 还原本次运行。退订是单独操作，且不可撤销。</p>
+            <h3>在你的电脑上运行</h3>
+            <p>没有服务器，没有账户，没有遥测。只读邮件头，从不读正文或附件。密码留在你的电脑上，从不进入聊天。</p>
           </article>
         </div>
         <p class="section-note" id="why">本地运行：没有 CleanYourMail 托管服务，无需账号，无遥测。查看<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/tools/mail.py" rel="noopener">代码</a>、<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/SAFETY.md" rel="noopener">安全模型</a>和<a href="https://github.com/jparedesDS/cleanyourmail/tree/master/tests" rel="noopener">测试</a>。</p>
@@ -326,7 +332,7 @@ https://github.com/jparedesDS/cleanyourmail
           <details><summary>它会删除邮件吗？</summary><p>不会。它没有永久删除命令，从不清空垃圾桶或垃圾邮件，也从不执行整个邮箱范围的永久清除。移动和归档都会记入日志；退订请求不可撤销。</p></details>
           <details><summary>它会读取什么？</summary><p>只读取邮件头：发件人、主题、日期、大小、标记和退订邮件头。它从不下载正文或附件。本地缓存只保存元数据，不保存邮件正文。</p></details>
           <details><summary>需要懂技术吗？</summary><p>应用是更简单的方式。技能是主要产品，需要具备 shell 访问权限的编程智能体。CLI 适合更喜欢终端的开发者。三者使用相同的方案和撤销机制。</p></details>
-          <details><summary>支持我的邮件服务商吗？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge 以及兼容的自定义 IMAP 服务器。Gmail 需要开启两步验证并使用应用专用密码；Microsoft 365 登录需要租户管理员同意；个人 Outlook.com 需要已验证的发布者（待完成）；Proton 需要 Bridge。自定义 IMAP 移动需要 UIDPLUS 或 MOVE。服务商或租户策略可能会阻止访问，本工具不会绕过这些限制。</p></details>
+          <details><summary>支持我的邮件服务商吗？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge 以及兼容的自定义 IMAP 服务器。Gmail 需要开启两步验证并使用应用专用密码；Outlook.com, Hotmail, Microsoft 365：Microsoft 登录（随 CleanYourMail 2.0 推出）；Proton 需要 Bridge。自定义 IMAP 移动需要 UIDPLUS 或 MOVE。服务商或租户策略可能会阻止访问，本工具不会绕过这些限制。</p></details>
           <details><summary>如果出了问题怎么办？</summary><p>停下来并检查错误。技能、CLI 和应用会在执行前重新检查方案，并记录每次运行。使用输出的 <code>undo</code> 命令还原该次运行的移动。如果找不到某封邮件，日志仍会保留，供手动恢复。退订请求无法撤销。</p></details>
           <details><summary>真的免费吗？</summary><p>是的。采用 MIT 许可证，没有付费版，无需 CleanYourMail 账号，也没有遥测。你需要自备电脑、安装 Python，并拥有邮件服务商的访问权限。</p></details>
         </div>

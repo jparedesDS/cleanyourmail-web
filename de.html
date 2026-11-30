@@ -217,23 +217,33 @@ Gib mir den Undo-Befehl.</code></pre>
       <div class="container">
         <div class="section-head">
           <p class="kicker">Wähle deinen Weg</p>
-          <h2>Nutze den Skill oder die App.</h2>
-          <p>Der Skill ist das Hauptprodukt: Gib ihn deinem Coding-Agenten und prüfe den Plan. Die App ist der einfache Weg für alle, die lieber Buttons nutzen. Die CLI bleibt für Power-User auf GitHub.</p>
+          <h2>Funktioniert es mit meinem E-Mail-Konto?</h2>
         </div>
+        <div class="triage-wrap"><table class="triage"><thead><tr><th scope="col">Dein E-Mail-Konto</th><th scope="col">Funktioniert es?</th><th scope="col">Was du brauchst</th></tr></thead><tbody><tr><td>Gmail, Yahoo, iCloud, Fastmail</td><td><strong>Funktioniert</strong></td><td>Ein App-Passwort, erstellt in deinen Kontoeinstellungen. Der Agent zeigt dir, wo.</td></tr><tr><td>Outlook.com, Hotmail, Live</td><td><strong>Ein Schritt mehr:</strong> Microsoft-Anmeldung (kommt mit CleanYourMail 2.0)</td><td>Du meldest dich in deinem Browser bei Microsoft an. Kein App-Passwort.</td></tr><tr><td>Microsoft 365 (Arbeit oder Schule)</td><td><strong>Ein Schritt mehr:</strong> Microsoft-Anmeldung (kommt mit CleanYourMail 2.0), wenn deine Organisation es erlaubt</td><td>Deine IT muss es eventuell zuerst freigeben.</td></tr><tr><td>Proton Mail</td><td><strong>Ein Schritt mehr:</strong> Proton Mail Bridge</td><td>Bridge läuft auf deinem Computer (kostenpflichtige Proton-Tarife).</td></tr><tr><td>Alles andere</td><td><strong>Manuelle Anleitung</strong></td><td>Eine <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/references/manual/generic.md" rel="noopener">Schritt-für-Schritt-Anleitung</a> zum Aufräumen von Hand. Dein eigener Mailserver kann auch funktionieren: Der Agent prüft das zuerst.</td></tr></tbody></table></div>
+        <h3 class="start-paths-title">Drei Wege zum Start</h3>
         <div class="start-grid">
           <article class="start-card">
+            <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-cli"/></svg></span>
+            <span class="start-label">1 / 3</span>
+            <h3>Claude Code (am einfachsten)</h3>
+            <p>Führe diese zwei Befehle in Claude Code aus:</p>
+            <pre class="plugin-commands"><code>/plugin marketplace add jparedesDS/cleanyourmail
+/plugin install cleanyourmail@cleanyourmail</code></pre>
+            <p>Claude Code 2.1.275 oder neuer akzeptiert auch einen einzigen Befehl: <code>/plugin install cleanyourmail --marketplace jparedesDS/cleanyourmail</code>. Sag dann einfach „Räum meinen Posteingang auf“ (oder führe <code>/cleanyourmail:cleanyourmail</code> aus). Die Skill führt dich Frage für Frage und hilft dir, Python 3.11+ zu installieren, falls es fehlt.</p>
+          </article>
+          <article class="start-card">
             <span class="start-icon start-icon-skill" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-skill"/></svg></span>
-            <span class="start-label">Skill · Hauptprodukt</span>
-            <h3>Nutze den Skill</h3>
-            <p>Gib ihn an Claude Code, Cursor, OpenCode oder einen anderen Agenten mit Shell-Zugriff. Er liest nur Header, zeigt zuerst den Plan und gibt dir den Undo-Befehl.</p>
+            <span class="start-label">2 / 3</span>
+            <h3>Jeder andere Agent</h3>
+            <p>Öffne Codex, Cursor, Gemini CLI oder einen anderen Coding-Agenten auf deinem Computer, füge <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/PROMPT.md" rel="noopener"><code>PROMPT.md</code></a> ein und ändere nur deine E-Mail-Adresse. Der Agent lädt CleanYourMail bei Bedarf herunter, liest <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/skills/cleanyourmail/SKILL.md" rel="noopener"><code>skills/cleanyourmail/SKILL.md</code></a> und folgt ihr: Er zeigt dir den Plan (<code>plan.json</code>), bevor sich etwas bewegt, verschiebt zuerst, lässt dich prüfen und meldet erst danach ab. Bewahre den Befehl zum Rückgängigmachen auf, den er dir gibt. Er muss auf deinem Computer laufen, nicht in einem Web-Chat oder in der Handy-App.</p>
             <a class="button button-primary" href="https://github.com/jparedesDS/cleanyourmail/blob/master/SKILL.md" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-skill"/></svg> Skill öffnen</a>
             <p class="start-note">Oder <button class="text-button" type="button" data-copy="Lies SKILL.md unter https://github.com/jparedesDS/cleanyourmail und folge den Anweisungen genau. Verwende python tools/mail.py. Nur Header. Lösche niemals endgültig. Zeig mir den Plan, bevor du etwas änderst. Erst verschieben, prüfen, dann separat abmelden. Gib mir den Undo-Befehl.">Prompt kopieren</button> und in Claude Code, Cursor oder OpenCode einfügen.</p>
           </article>
           <article class="start-card">
             <span class="start-icon"><img src="assets/logo.svg" alt="" width="40" height="40"></span>
-            <span class="start-label">App · Frühe MVP-Phase</span>
-            <h3>Lade die App herunter</h3>
-            <p>Eine lokale, sichere App für alle, die lieber Buttons statt Prompts nutzen. Header scannen, Plan prüfen, reversible Verschiebungen anwenden und alles von einem Bildschirm aus rückgängig machen. Kein Konto, keine Telemetrie; Feedback ist optional.</p>
+            <span class="start-label">3 / 3</span>
+            <h3>Die Desktop-App</h3>
+            <p>Lieber Buttons als Chat? Lade die CleanYourMail-App herunter. Die App wird separat aktualisiert und hat daher eventuell noch nicht alle Funktionen von CleanYourMail 2.0.</p>
             <a class="button button-ghost" href="https://github.com/jparedesDS/cleanyourmail-app/releases/latest" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg> Für Windows herunterladen</a>
             <p class="start-note">Windows 10/11 · Installer · frühe MVP-Phase</p>
           </article>
@@ -277,13 +287,13 @@ Gib mir den Undo-Befehl.</code></pre>
         </div>
         <ul class="provider-grid">
           <li><span class="provider-logo"><img src="assets/providers/gmail.png" alt="" width="40" height="40"></span><div><b>Gmail</b><span>App-Passwort + 2FA</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 365: Admin-Zustimmung</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft-Anmeldung (kommt mit CleanYourMail 2.0)</span></div></li>
           <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>App-Passwort</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>App-spezifisches Passwort</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>App-Passwort + Sieve</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/proton.png" alt="" width="40" height="40"></span><div><b>Proton</b><span>Proton Bridge</span></div></li>
         </ul>
-        <p class="section-note">Jeder IMAP-Server mit UIDPLUS oder MOVE und auflösbaren Ordnern für Trash, Junk und Archive funktioniert. <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">Anbieterhinweise</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">Validierungsstatus</a>.</p>
+        <p class="section-note">Jeder IMAP-Server mit UIDPLUS oder MOVE und auflösbaren Ordnern für Junk und Archive funktioniert. <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">Anbieterhinweise</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">Validierungsstatus</a>.</p>
         <p class="section-note">Anbieternamen und -logos sind Marken ihrer jeweiligen Inhaber.</p>
       </div>
     </section>
@@ -296,20 +306,16 @@ Gib mir den Undo-Befehl.</code></pre>
         </div>
         <div class="safety-grid">
           <article class="safety-card">
-            <h3>Kein endgültiges Löschen</h3>
-            <p>Es gibt keinen Befehl zum endgültigen Löschen. CleanYourMail leert nie Trash oder Junk und führt nie ein postfachweites Expunge aus.</p>
+            <h3>Nichts wird gelöscht</h3>
+            <p>Mail wird in <code>CleanYourMail/...</code>-Ordner, nach Junk oder aus dem Posteingang heraus (Archiv) verschoben. Trash wird nie benutzt, und nichts wird jemals dauerhaft gelöscht.</p>
           </article>
           <article class="safety-card">
-            <h3>Nur Header</h3>
-            <p>Er liest Absender, Betreff, Datum, Größe, Flags und Abmelde-Header und speichert diese Metadaten lokal. Nachrichtentexte und Anhänge werden nie heruntergeladen.</p>
+            <h3>Jede Verschiebung lässt sich rückgängig machen</h3>
+            <p>Jede Verschiebung wird protokolliert, und ein Befehl macht sie rückgängig. Zwei Grenzen: Abmeldungen lassen sich nicht rückgängig machen, und Spam lässt sich nur zurückholen, bis der Anbieter Junk leert.</p>
           </article>
           <article class="safety-card">
-            <h3>Geschützte E-Mails bleiben</h3>
-            <p>Persönliche, transaktionale, sicherheitsrelevante, bankbezogene, Rechnungs-, Reise-, medizinische, behördliche und rechtliche E-Mails sowie markierte, beantwortete und aktuelle E-Mails sind von automatischen Verschiebungen und Abmeldungen ausgeschlossen.</p>
-          </article>
-          <article class="safety-card">
-            <h3>Prüfen, verschieben, rückgängig machen</h3>
-            <p><code>scan</code>, <code>report</code> und <code>plan</code> ändern nichts. Prüfe den Plan, beginne mit einer kleinen Verschiebung und stelle den Lauf mit dem Journal und dem <code>undo</code>-Befehl wieder her. Abmeldungen laufen getrennt und sind nicht umkehrbar.</p>
+            <h3>Läuft auf deinem Computer</h3>
+            <p>Kein Server, kein Konto, keine Telemetrie. Es liest nur Header, nie Nachrichtentexte oder Anhänge. Passwörter bleiben auf deinem Computer und landen nie im Chat.</p>
           </article>
         </div>
         <p class="section-note" id="why">Läuft lokal: kein gehosteter CleanYourMail-Dienst, kein Konto, keine Telemetrie. Prüfe den <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/tools/mail.py" rel="noopener">Code</a>, das <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/SAFETY.md" rel="noopener">Sicherheitsmodell</a> und die <a href="https://github.com/jparedesDS/cleanyourmail/tree/master/tests" rel="noopener">Tests</a>.</p>
@@ -326,7 +332,7 @@ Gib mir den Undo-Befehl.</code></pre>
           <details><summary>Löscht es E-Mails?</summary><p>Nein. Es gibt keinen Befehl zum endgültigen Löschen, Trash und Junk werden nie geleert und es läuft nie ein postfachweites Expunge. Verschiebungen und Archivierungen werden protokolliert; Abmeldungen sind nicht umkehrbar.</p></details>
           <details><summary>Was liest es?</summary><p>Nur Header: Absender, Betreff, Datum, Größe, Flags und Abmelde-Header. Nachrichtentexte und Anhänge werden nie heruntergeladen. Der lokale Cache speichert Metadaten, keine Nachrichtentexte.</p></details>
           <details><summary>Muss ich technisch versiert sein?</summary><p>Die App ist der einfache Weg. Der Skill, das Hauptprodukt, braucht einen Coding-Agenten mit Shell-Zugriff. Die CLI ist für Entwickler, die das Terminal bevorzugen. Alle drei nutzen dasselbe Plan- und Undo-Modell.</p></details>
-          <details><summary>Funktioniert es mit meinem Anbieter?</summary><p>Gmail, Outlook/Microsoft 365, Yahoo, iCloud, Fastmail, Proton Bridge und kompatible eigene IMAP-Server. Gmail braucht ein App-Passwort mit Zwei-Faktor-Authentifizierung; die Anmeldung bei Microsoft 365 erfordert die Zustimmung des Tenant-Administrators; persönliches Outlook.com erfordert den Status „verified publisher“ (ausstehend); Proton braucht Bridge. Verschiebungen über eigene IMAP-Server erfordern UIDPLUS oder MOVE. Richtlinien des Anbieters oder Tenants können den Zugriff blockieren; das Tool umgeht sie nicht.</p></details>
+          <details><summary>Funktioniert es mit meinem Anbieter?</summary><p>Gmail, Outlook/Microsoft 365, Yahoo, iCloud, Fastmail, Proton Bridge und kompatible eigene IMAP-Server. Gmail braucht ein App-Passwort mit Zwei-Faktor-Authentifizierung; Outlook.com, Hotmail, Microsoft 365: Microsoft-Anmeldung (kommt mit CleanYourMail 2.0); Proton braucht Bridge. Verschiebungen über eigene IMAP-Server erfordern UIDPLUS oder MOVE. Richtlinien des Anbieters oder Tenants können den Zugriff blockieren; das Tool umgeht sie nicht.</p></details>
           <details><summary>Was passiert, wenn etwas schiefgeht?</summary><p>Halte an und prüfe den Fehler. Skill, CLI und App prüfen den Plan vor dem Anwenden erneut und protokollieren jeden Lauf. Mit dem angezeigten <code>undo</code>-Befehl stellst du die Verschiebungen dieses Laufs wieder her. Wenn eine Nachricht nicht mehr gefunden werden kann, bleibt das Journal für eine manuelle Wiederherstellung erhalten. Abmeldungen lassen sich nicht rückgängig machen.</p></details>
           <details><summary>Ist es wirklich kostenlos?</summary><p>Ja. MIT-Lizenz, kein bezahlter Tarif, kein CleanYourMail-Konto und keine Telemetrie. Du stellst deinen Computer, deine Python-Installation und den Zugang zu deinem Mail-Anbieter bereit.</p></details>
         </div>
