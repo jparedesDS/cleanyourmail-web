@@ -408,13 +408,13 @@ class SiteTest(unittest.TestCase):
             "index.html": {
                 "cta": "Download for Windows",
                 "note": "Windows 10/11 · installer · early MVP",
-                "outlook": "Outlook.com, Hotmail, Microsoft 365: Microsoft sign-in (arrives with CleanYourMail 2.0)",
+                "outlook": "Outlook.com, Hotmail, Microsoft 365: Microsoft sign-in (work or school accounts may work if your organization allows it)",
                 "stale": ("installer coming", "runs locally from source"),
             },
             "es.html": {
                 "cta": "Descargar para Windows",
                 "note": "Windows 10/11 · instalador · MVP temprano",
-                "outlook": "Outlook.com, Hotmail, Microsoft 365: inicio de sesión con Microsoft (llega con CleanYourMail 2.0)",
+                "outlook": "Outlook.com, Hotmail, Microsoft 365: inicio de sesión con Microsoft (las cuentas de trabajo o estudios pueden funcionar si tu organización lo permite)",
                 "stale": ("instalador próximamente", "se ejecuta desde el código"),
             },
         }
@@ -481,7 +481,9 @@ class SiteTest(unittest.TestCase):
                 rows = re.findall(r"<tr>(.*?)</tr>", table.group(1), re.S)
                 self.assertEqual(len(rows), 6)  # header + five provider rows
                 for row in rows[2:4]:
-                    self.assertIn("CleanYourMail 2.0", row)
+                    # Outlook works in 2.0; Microsoft 365 is not validated, so no row may
+                    # call either one unreleased or "arriving".
+                    self.assertNotIn("CleanYourMail 2.0", row)
                     self.assertIn("Microsoft", row)
 
     def test_three_start_paths_with_plugin_commands(self):
