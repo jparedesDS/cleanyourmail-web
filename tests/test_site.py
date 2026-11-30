@@ -225,6 +225,14 @@ class SiteTest(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertNotIn("pulse", (ROOT / name).read_text(encoding="utf-8").lower())
 
+    def test_consent_grants_analytics_only(self):
+        text = (ROOT / "consent.js").read_text(encoding="utf-8")
+        update = text.split("gtag('consent', 'update'", 1)[1].split("});", 1)[0]
+        self.assertIn("analytics_storage: 'granted'", update)
+        for signal in ("ad_storage", "ad_user_data", "ad_personalization"):
+            with self.subTest(signal=signal):
+                self.assertIn(f"{signal}: 'denied'", update)
+
     def test_feedback_consent_copy(self):
         english = (ROOT / "index.html").read_text(encoding="utf-8")
         spanish = (ROOT / "es.html").read_text(encoding="utf-8")
