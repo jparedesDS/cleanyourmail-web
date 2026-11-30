@@ -293,7 +293,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
           <li><span class="provider-logo"><img src="assets/providers/gmail.png" alt="" width="40" height="40"></span><div><b>Gmail</b><span>應用程式密碼 + 兩步驟驗證</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 登入</span></div></li>
           <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>應用程式密碼</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>應用程式專用密碼</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>App 專用密碼</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>應用程式密碼 + Sieve</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/proton.png" alt="" width="40" height="40"></span><div><b>Proton</b><span>Proton Bridge</span></div></li>
         </ul>
@@ -311,7 +311,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <div class="safety-grid">
           <article class="safety-card">
             <h3>不刪除任何郵件</h3>
-            <p>郵件會被移動到 <code>CleanYourMail/...</code> 資料夾、Junk，或移出收件匣（封存）。從不使用 Trash，也從不永久刪除任何內容。</p>
+            <p>郵件會被移動到 <code>CleanYourMail/...</code> 資料夾、Junk（垃圾郵件資料夾），或移出收件匣（封存）。從不使用 Trash（垃圾桶），也從不永久刪除任何內容。</p>
           </article>
           <article class="safety-card">
             <h3>每次移動都可以復原</h3>
@@ -335,8 +335,8 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <div class="faq">
           <details><summary>它會刪除郵件嗎？</summary><p>不會。它沒有永久刪除指令，從不清空垃圾桶或垃圾郵件，也從不執行整個信箱的永久清除。移動和封存都會記入日誌；取消訂閱要求無法復原。</p></details>
           <details><summary>它會讀取什麼？</summary><p>僅讀取郵件標頭：寄件者、主旨、日期、大小、標記和取消訂閱標頭。它從不下載郵件內文或附件。本機快取只儲存中繼資料，不儲存郵件內文。</p></details>
-          <details><summary>需要具備技術背景嗎？</summary><p>不需要。最簡單的是 Claude Code：安裝外掛程式，然後只要說「清理我的收件匣」。skill 會一次問一個問題來引導你，缺少 Python 3.11+ 時也會幫你安裝。其他任何代理也可以：貼上 PROMPT.md，只改你的電子郵件地址。比起聊天更喜歡按鈕？下載 CleanYourMail App。App 會另外更新，所以可能還沒有 CleanYourMail 2.0 的全部功能。</p></details>
-          <details><summary>支援我的郵件服務商嗎？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge，以及相容的自訂 IMAP 伺服器。Gmail 需要開啟兩步驟驗證並使用應用程式密碼；Outlook.com, Hotmail, Microsoft 365：Microsoft 登入（工作或學校帳戶在組織允許時可能可用）；Proton 需要 Bridge。自訂 IMAP 移動需要 UIDPLUS 或 MOVE。服務商或租用戶原則可能會封鎖存取，本工具不會繞過這些限制。</p></details>
+          <details><summary>需要具備技術背景嗎？</summary><p>不需要。最簡單的是 Claude Code：安裝外掛程式，然後只要說「清理我的收件匣」。skill 會一次問一個問題來引導你，缺少 Python 3.11+ 時也會幫你安裝。你電腦上的其他程式設計代理也可以：貼上 PROMPT.md，只改你的電子郵件地址。比起聊天更喜歡按鈕？下載 CleanYourMail App。App 會另外更新，所以可能還沒有 CleanYourMail 2.0 的全部功能。</p></details>
+          <details><summary>支援我的郵件服務商嗎？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge，以及相容的自訂 IMAP 伺服器。Gmail 需要開啟兩步驟驗證並使用應用程式密碼；Outlook.com、Hotmail、Microsoft 365：Microsoft 登入（工作或學校帳戶在組織允許時可能可用）；Proton 需要 Bridge。自訂 IMAP 移動需要 UIDPLUS 或 MOVE。服務商或租用戶原則可能會封鎖存取，本工具不會繞過這些限制。</p></details>
           <details><summary>如果出了問題怎麼辦？</summary><p>停下來並檢查錯誤。技能、CLI 和應用程式會在執行前重新檢查計畫，並記錄每一次執行。使用輸出的 <code>undo</code> 指令復原該次執行的移動。如果找不到某封郵件，日誌仍會保留，供手動復原。取消訂閱要求無法復原。</p></details>
           <details><summary>真的免費嗎？</summary><p>是的。採用 MIT 授權，沒有付費方案，不需 CleanYourMail 帳號，也沒有遙測。你需要自備電腦、安裝 Python，並擁有郵件服務商的存取權限。</p></details>
         </div>
@@ -425,7 +425,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">你的收件匣，減去噪音。本網站僅在你接受後才使用 Google Analytics，並會把你的選擇儲存在 Cookie 中。CleanYourMail 工具本身不會向任何地方傳送任何內容：沒有遙測。只有你送出表單時才會傳送意見回饋。與任何郵件服務商均無關聯。</p>
+      <p class="footer-note">你的收件匣，少一點噪音。本網站僅在你接受後才使用 Google Analytics，並會把你的選擇儲存在 Cookie 中。CleanYourMail 工具本身不會向任何地方傳送任何內容：沒有遙測。只有你送出表單時才會傳送意見回饋。本網站與任何郵件服務商均無關聯。</p>
     </div>
   </footer>
 

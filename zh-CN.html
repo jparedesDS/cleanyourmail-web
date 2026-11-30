@@ -292,9 +292,9 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <ul class="provider-grid">
           <li><span class="provider-logo"><img src="assets/providers/gmail.png" alt="" width="40" height="40"></span><div><b>Gmail</b><span>应用专用密码 + 两步验证</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/outlook.png" alt="" width="40" height="40"></span><div><b>Outlook / Microsoft 365</b><span>Microsoft 登录</span></div></li>
-          <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>应用密码</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>应用专用密码</span></div></li>
-          <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>应用密码 + Sieve</span></div></li>
+          <li><span class="provider-logo provider-logo-wide"><img src="assets/providers/yahoo.png" alt="" width="40" height="40"></span><div><b>Yahoo</b><span>应用专用密码</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/icloud.png" alt="" width="40" height="40"></span><div><b>iCloud</b><span>App 专用密码</span></div></li>
+          <li><span class="provider-logo"><img src="assets/providers/fastmail.png" alt="" width="40" height="40"></span><div><b>Fastmail</b><span>应用专用密码 + Sieve</span></div></li>
           <li><span class="provider-logo"><img src="assets/providers/proton.png" alt="" width="40" height="40"></span><div><b>Proton</b><span>Proton Bridge</span></div></li>
         </ul>
         <p class="section-note">任何支持 UIDPLUS 或 MOVE，且能解析垃圾邮件和归档文件夹的 IMAP 服务器均可使用。<a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/PROVIDERS.md" rel="noopener">服务商说明</a> · <a href="https://github.com/jparedesDS/cleanyourmail/blob/master/docs/VALIDATION.md" rel="noopener">验证状态</a>。</p>
@@ -311,7 +311,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <div class="safety-grid">
           <article class="safety-card">
             <h3>不删除任何邮件</h3>
-            <p>邮件会被移动到 <code>CleanYourMail/...</code> 文件夹、Junk，或移出收件箱（归档）。从不使用 Trash，也从不永久删除任何内容。</p>
+            <p>邮件会被移动到 <code>CleanYourMail/...</code> 文件夹、Junk（垃圾邮件文件夹），或移出收件箱（归档）。从不使用 Trash（已删除邮件），也从不永久删除任何内容。</p>
           </article>
           <article class="safety-card">
             <h3>每次移动都可以撤销</h3>
@@ -335,8 +335,8 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
         <div class="faq">
           <details><summary>它会删除邮件吗？</summary><p>不会。它没有永久删除命令，从不清空垃圾桶或垃圾邮件，也从不执行整个邮箱范围的永久清除。移动和归档都会记入日志；退订请求不可撤销。</p></details>
           <details><summary>它会读取什么？</summary><p>只读取邮件头：发件人、主题、日期、大小、标记和退订邮件头。它从不下载正文或附件。本地缓存只保存元数据，不保存邮件正文。</p></details>
-          <details><summary>需要懂技术吗？</summary><p>不需要。最简单的是 Claude Code：安装插件，然后只需说“清理我的收件箱”。技能会一次问一个问题来引导你，缺少 Python 3.11+ 时也会帮你安装。其他任何智能体也可以：粘贴 PROMPT.md，只改你的邮箱地址。更喜欢按钮而不是聊天？下载 CleanYourMail 应用。应用单独更新，所以可能还没有 CleanYourMail 2.0 的全部功能。</p></details>
-          <details><summary>支持我的邮件服务商吗？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge 以及兼容的自定义 IMAP 服务器。Gmail 需要开启两步验证并使用应用专用密码；Outlook.com, Hotmail, Microsoft 365：Microsoft 登录（工作或学校账户在组织允许时可能可用）；Proton 需要 Bridge。自定义 IMAP 移动需要 UIDPLUS 或 MOVE。服务商或租户策略可能会阻止访问，本工具不会绕过这些限制。</p></details>
+          <details><summary>需要懂技术吗？</summary><p>不需要。最简单的是 Claude Code：安装插件，然后只需说“清理我的收件箱”。技能会一次问一个问题来引导你，缺少 Python 3.11+ 时也会帮你安装。你电脑上的其他编程智能体也可以：粘贴 PROMPT.md，只改你的邮箱地址。更喜欢按钮而不是聊天？下载 CleanYourMail 应用。应用单独更新，所以可能还没有 CleanYourMail 2.0 的全部功能。</p></details>
+          <details><summary>支持我的邮件服务商吗？</summary><p>Gmail、Outlook/Microsoft 365、Yahoo、iCloud、Fastmail、Proton Bridge 以及兼容的自定义 IMAP 服务器。Gmail 需要开启两步验证并使用应用专用密码；Outlook.com、Hotmail、Microsoft 365：Microsoft 登录（工作或学校账户在组织允许时可能可用）；Proton 需要 Bridge。自定义 IMAP 移动需要 UIDPLUS 或 MOVE。服务商或租户策略可能会阻止访问，本工具不会绕过这些限制。</p></details>
           <details><summary>如果出了问题怎么办？</summary><p>停下来并检查错误。技能、CLI 和应用会在执行前重新检查方案，并记录每次运行。使用输出的 <code>undo</code> 命令还原该次运行的移动。如果找不到某封邮件，日志仍会保留，供手动恢复。退订请求无法撤销。</p></details>
           <details><summary>真的免费吗？</summary><p>是的。采用 MIT 许可证，没有付费版，无需 CleanYourMail 账号，也没有遥测。你需要自备电脑、安装 Python，并拥有邮件服务商的访问权限。</p></details>
         </div>
@@ -425,7 +425,7 @@ Speak to me in my language, in plain words, one question at a time.</code></pre>
       </nav>
     </div>
     <div class="container">
-      <p class="footer-note">你的收件箱，减去噪音。本网站仅在你接受后才使用 Google Analytics，并会把你的选择保存在 Cookie 中。CleanYourMail 工具本身不会向任何地方发送任何内容：没有遥测。只有你提交表单时才会发送反馈。与任何邮件服务商均无关联。</p>
+      <p class="footer-note">你的收件箱，少一点噪音。本网站仅在你接受后才使用 Google Analytics，并会把你的选择保存在 Cookie 中。CleanYourMail 工具本身不会向任何地方发送任何内容：没有遥测。只有你提交表单时才会发送反馈。本网站与任何邮件服务商均无关联。</p>
     </div>
   </footer>
 
