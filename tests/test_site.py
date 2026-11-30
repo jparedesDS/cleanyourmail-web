@@ -352,10 +352,13 @@ class SiteTest(unittest.TestCase):
                           if "SKILL.md" in value]
                 self.assertGreaterEqual(len(copies), 2)
                 start = prompt_start.get(name, "Clean up my email inbox, step by step, with CleanYourMail.")
+                # Every copied prompt points at the skill folder, never the old root file.
                 for value in copies:
-                    # The PROMPT.md (PROMPT.es.md) text: clone if needed, then the skill folder.
-                    self.assertTrue(value.startswith(start), value[:80])
-                    self.assertIn("`skills/cleanyourmail/SKILL.md`", value)
+                    self.assertIn("skills/cleanyourmail/SKILL.md", value)
+                # The hero keeps its original short prompt; the start card copies the full PROMPT.md.
+                full = [value for value in copies if value.startswith(start)]
+                self.assertEqual(len(full), 1, [value[:60] for value in copies])
+                self.assertIn("`skills/cleanyourmail/SKILL.md`", full[0])
 
     def test_technical_faq_matches_the_start_paths(self):
         # The third FAQ answer gives the same three paths as the start cards: Claude Code first.
