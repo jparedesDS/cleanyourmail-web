@@ -500,13 +500,13 @@ class SiteTest(unittest.TestCase):
         expectations = {
             "index.html": {
                 "cta": "Download for Windows",
-                "note": "Windows 10/11 · installer · early MVP",
+                "note": "Windows 10/11 · installer",
                 "outlook": "Outlook.com, Hotmail, Microsoft 365: Microsoft sign-in (work or school accounts may work if your organization allows it)",
                 "stale": ("installer coming", "runs locally from source"),
             },
             "es.html": {
                 "cta": "Descargar para Windows",
-                "note": "Windows 10/11 · instalador · MVP temprano",
+                "note": "Windows 10/11 · instalador",
                 "outlook": "Outlook.com, Hotmail, Microsoft 365: inicio de sesión con Microsoft (las cuentas de trabajo o estudios pueden funcionar si tu organización lo permite)",
                 "stale": ("instalador próximamente", "se ejecuta desde el código"),
             },
