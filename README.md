@@ -132,8 +132,8 @@ node --test tests/feedback_app.test.mjs
 ```
 
 The Python suite checks local links and assets, duplicate IDs, the language switch,
-analytics absence, inline-style absence (CSP compatibility), the CSP hash against the
-JSON-LD block, third-party requests, canonical/hreflang metadata, PNG dimensions,
+analytics only via consent.js (no other trackers), inline-style absence (CSP compatibility), the CSP hash against the
+JSON-LD block, no third-party assets in the HTML, canonical/hreflang metadata, PNG dimensions,
 unrelated-project references, the skill and app routes, provider PNGs, the provider
 marquee, the GitHub icon, `security.txt` and the feedback form's ids, CSP, consent and
 limits.

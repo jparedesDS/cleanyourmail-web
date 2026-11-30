@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_RELEASE_URL = "https://github.com/jparedesDS/cleanyourmail-app/releases/latest"
 WORKER_ORIGIN = "https://cleanyourmail-feedback.subtitleme.workers.dev"
 SITE_URL = "https://cleanyourmail.org/"
+GA_CONNECT_ORIGINS = [
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googletagmanager.com",
+]
 LANGUAGES = (
     ("index.html", "English"),
     ("es.html", "Español"),
@@ -141,10 +146,13 @@ class SiteTest(unittest.TestCase):
                 for target in re.findall(rf'{attr}="([^"]+)"', text):
                     if target.startswith(("#", "http://", "https://", "mailto:", "tel:")):
                         continue
-                    target = target.split("#", 1)[0]
+                    target = target.split("#", 1)[0].split("?", 1)[0]
                     if not target:
                         continue
-                    resolved = (page.parent / target).resolve()
+                    if target.startswith("/"):
+                        resolved = (ROOT / target.lstrip("/")).resolve()
+                    else:
+                        resolved = (page.parent / target).resolve()
                     with self.subTest(page=name, target=target):
                         self.assertTrue(resolved.exists())
 
@@ -182,7 +190,10 @@ class SiteTest(unittest.TestCase):
             text = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
                 content = csp_content(text)
-                self.assertEqual(csp_sources(content, "connect-src"), [WORKER_ORIGIN])
+                self.assertEqual(
+                    csp_sources(content, "connect-src"), [WORKER_ORIGIN] + GA_CONNECT_ORIGINS
+                )
+                self.assertNotIn("pulse", content.lower())
                 self.assertIn("form-action 'none'", content)
 
     def test_feedback_nav_and_footer(self):
@@ -190,14 +201,29 @@ class SiteTest(unittest.TestCase):
         spanish = (ROOT / "es.html").read_text(encoding="utf-8")
         self.assertIn('<a href="#feedback">Feedback</a>', english)
         self.assertIn('<a href="#feedback">Comentarios</a>', spanish)
-        self.assertIn(
-            "No cookies. No analytics. Feedback is sent only when you submit the form.",
-            english,
-        )
-        self.assertIn(
-            "Sin cookies. Sin analítica. El feedback solo se envía al enviar el formulario.",
-            spanish,
-        )
+        self.assertIn("Feedback is sent only when you submit the form.", english)
+        self.assertIn("El feedback solo se envía al enviar el formulario.", spanish)
+        self.assertIn("uses Google Analytics only if you accept it", english)
+        self.assertIn("usa Google Analytics solo si lo aceptas", spanish)
+        self.assertIn("no telemetry", english)
+        self.assertIn("sin telemetría", spanish)
+
+    def test_footer_makes_no_false_privacy_claims(self):
+        for name, _label in LANGUAGES:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                for claim in ("No cookies", "No analytics", "Sin cookies", "Sin analítica",
+                              "Sem cookies", "Keine Cookies", "Aucun cookie", "Nessun cookie",
+                              "Cookie は使用しません", "쿠키 없음", "没有 Cookie", "沒有 Cookie",
+                              "no third-party resources", "No carga recursos de terceros"):
+                    self.assertNotIn(claim, text)
+                self.assertIn("Google Analytics", re.search(
+                    r'<p class="footer-note">(.*?)</p>', text, re.S).group(1))
+
+    def test_no_pulse_anywhere(self):
+        for name in PAGES + ("app.js", "consent.js", "consent.css", "README.md"):
+            with self.subTest(file=name):
+                self.assertNotIn("pulse", (ROOT / name).read_text(encoding="utf-8").lower())
 
     def test_feedback_consent_copy(self):
         english = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -332,12 +358,24 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(marker, js)
 
     def test_no_analytics_or_tracking(self):
+        """Only Google Analytics, only via consent.js, only allowed in the CSP."""
         for name in PAGES:
-            text = (ROOT / name).read_text(encoding="utf-8").lower()
+            text = (ROOT / name).read_text(encoding="utf-8")
+            body = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", text).lower()
             with self.subTest(page=name):
-                for marker in ("google-analytics", "googletagmanager", "plausible.io",
-                               "matomo", "hotjar", "segment.com"):
-                    self.assertNotIn(marker, text)
+                for marker in ("plausible", "matomo", "hotjar", "segment.", "pulse",
+                               "mixpanel", "fullstory"):
+                    self.assertNotIn(marker, text.lower())
+                # No direct GA/GTM loading in the HTML: consent.js injects it after consent.
+                for marker in ("googletagmanager", "google-analytics", "gtag("):
+                    self.assertNotIn(marker, body)
+                self.assertIsNone(re.search(r"<script[^>]+gtag/js", text, re.I))
+        consent = (ROOT / "consent.js").read_text(encoding="utf-8")
+        self.assertIn("https://www.googletagmanager.com/gtag/js", consent)
+        # The default is denied and the loader only runs after a granted choice.
+        self.assertIn("analytics_storage: 'denied'", consent)
+        self.assertIn("if (choice === 'granted') {", consent)
+        self.assertIn("if (value === 'granted') load();", consent)
 
     def test_start_routes_and_skill_link(self):
         for name, _label in LANGUAGES:
@@ -521,7 +559,7 @@ class SiteTest(unittest.TestCase):
         for name in PAGES:
             text = (ROOT / name).read_text(encoding="utf-8")
             for target in re.findall(r'src="([^"]+)"', text):
-                if target.startswith("https://cleanyourmail.org/"):
+                if target.startswith(SITE_URL):
                     continue
                 with self.subTest(page=name, src=target):
                     self.assertFalse(target.startswith("http"), target)
