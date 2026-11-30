@@ -26,8 +26,9 @@ except the explicit feedback POST.
 - A provider grid with official full-color PNG marks and no white backing chip.
 - A slim, slow provider marquee between the hero and “Choose your path”.
 - A plain-language safety section: headers only, protected mail, no permanent deletion, undo.
-- An opt-in feedback form in every language. Nothing leaves the browser until the person
-  ticks consent and presses Send; the form posts to the `cleanyourmail-feedback` Worker,
+- An opt-in feedback form in every language, on its own page (`feedback.html`,
+  `feedback-es.html`, … `feedback-<lang>.html`) linked from the menu. Nothing leaves the browser
+  until the person ticks consent and presses Send; the form posts to the `cleanyourmail-feedback` Worker,
   which forwards to a private Discord channel.
 - A short FAQ, inline icons and clear calls to action.
 - A strict Content Security Policy, `security.txt`, canonical URLs, hreflang alternates,
@@ -56,7 +57,8 @@ Open <http://localhost:8080/>.
 | `pt-BR.html` | Brazilian Portuguese landing page. |
 | `zh-CN.html` | Simplified Chinese landing page. |
 | `zh-TW.html` | Traditional Chinese landing page. |
-| `styles.css` | Shared styles. |
+| `feedback.html`, `feedback-<lang>.html` | The feedback form, one page per language (`feedback-es.html`, `feedback-pt-BR.html`, …). |
+| `styles.css` | Shared styles. The visual baseline is commit `eb91ca8`; the tests keep it byte-identical. |
 | `app.js` | Ten-language copy/toast/feedback messages, language selector and the opt-in feedback form client. |
 | `feedback-worker/` | Cloudflare Worker, Wrangler config and `node:test` suite. The Discord webhook and IP salt are Cloudflare secrets, never files in this repository. |
 | `assets/logo.svg`, `assets/favicon.svg` | Brand mark. |
@@ -135,8 +137,9 @@ The Python suite checks local links and assets, duplicate IDs, the language swit
 analytics only via consent.js (no other trackers), inline-style absence (CSP compatibility), the CSP hash against the
 JSON-LD block, no third-party assets in the HTML, canonical/hreflang metadata, PNG dimensions,
 unrelated-project references, the skill and app routes, provider PNGs, the provider
-marquee, the GitHub icon, `security.txt` and the feedback form's ids, CSP, consent and
-limits.
+marquee, the GitHub icon, `security.txt`, the feedback pages (form ids, CSP, consent, limits,
+language switch, sitemap), that the main pages carry no feedback section, and that `styles.css`
+matches the `eb91ca8` baseline.
 
 The Node suites need no `npm install`: the Worker suite runs against a memory KV and a
 fake Discord `fetch`, and the form suite loads `app.js` in `vm` with a minimal fake DOM

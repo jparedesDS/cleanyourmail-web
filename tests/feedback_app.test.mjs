@@ -277,3 +277,32 @@ test("the same behavior is localized in Spanish", async () => {
 
   assert.equal(page.elements["feedback-status"].textContent, COPY.es.rateLimited);
 });
+
+test("a page without the form (the main pages) runs app.js and sends nothing", () => {
+  const calls = [];
+  const document = {
+    documentElement: { lang: "en" },
+    body: { appendChild() {} },
+    getElementById: () => null,
+    querySelectorAll: () => [],
+    createElement: () => new FakeElement("created"),
+    execCommand: () => true,
+  };
+  assert.doesNotThrow(() =>
+    vm.runInNewContext(
+      APP_JS,
+      {
+        document,
+        window: { isSecureContext: false },
+        navigator: {},
+        fetch: async (...args) => { calls.push(args); return okResponse(); },
+        AbortSignal,
+        setTimeout,
+        clearTimeout,
+        console,
+      },
+      { filename: "app.js" },
+    ),
+  );
+  assert.equal(calls.length, 0);
+});
