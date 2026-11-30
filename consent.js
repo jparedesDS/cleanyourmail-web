@@ -69,10 +69,11 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.appendChild(s);
     gtag('js', new Date());
+    // Analytics only: advertising signals stay denied even after consent.
     gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
       analytics_storage: 'granted',
     });
     gtag('config', id, { anonymize_ip: true });
